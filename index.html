@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Savor - Fine Dining Restaurant</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- ===== CUSTOM CSS (simulates external stylesheet) ===== -->
+    <style>
+        /* ---- CSS Variables ---- */
+        :root {
+            --clr-bg: #0e0b08;
+            --clr-surface: #1a1410;
+            --clr-card: #211c16;
+            --clr-gold: #c9a84c;
+            --clr-gold-lt: #e8c97a;
+            --clr-cream: #f5efe6;
+            --clr-muted: #a09080;
+            --clr-accent: #8b2020;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --radius: 8px;
+            --transition: 0.35s ease;
+        }
+
+        /* ---- Base ---- */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--clr-bg);
+            color: var(--clr-cream);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* ---- PAGE SWITCHING ---- */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ---- NAVBAR ---- */
+        .navbar {
+            background: rgba(14, 11, 8, 0.97) !important;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+            padding: 0.85rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-display);
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--clr-gold) !important;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .navbar-brand span {
+            color: var(--clr-cream);
+        }
+
+        .nav-link {
+            color: var(--clr-muted) !important;
+            font-weight: 400;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.5rem 1.1rem !important;
+            transition: color var(--transition);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .nav-link:hover,
+        .nav-link.active-link {
+            color: var(--clr-gold) !important;
+        }
+
+        .navbar-toggler {
+            border-color: rgba(201, 168, 76, 0.4);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28201, 168, 76, 0.8%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ---- DIVIDERS ---- */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .gold-divider::before,
+        .gold-divider::after {
+            content: '';
+            flex: 1;
+            max-width: 80px;
+            height: 1px;
+            background: var(--clr-gold);
+            opacity: 0.5;
+        }
+
+        .gold-diamond {
+            width: 8px;
+            height: 8px;
+            background: var(--clr-gold);
+            transform: rotate(45deg);
+        }
+
+        /* ---- SECTION LABELS ---- */
+        .section-label {
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--clr-gold);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--clr-cream);
+            line-height: 1.2;
+        }
+
+        .section-title em {
+            color: var(--clr-gold);
+            font-style: italic;
+        }
+
+        /* ===========================
+       HOME PAGE
+    =========================== */
+
+        /* ---- HERO ---- */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(14, 11, 8, 0.92) 0%, rgba(139, 32, 32, 0.3) 60%, rgba(14, 11, 8, 0.85) 100%),
+                url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=80') center/cover no-repeat;
+            z-index: 0;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 60%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--clr-gold);
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            padding: 6px 18px;
+            margin-bottom: 1.5rem;
+            border-radius: 2px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--clr-cream);
+            margin-bottom: 1.2rem;
+            animation: fadeUp 0.9s 0.15s ease both;
+        }
+
+        .hero-title span {
+            color: var(--clr-gold);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: rgba(245, 239, 230, 0.75);
+            max-width: 520px;
+            margin-bottom: 2.2rem;
+            font-weight: 300;
+            animation: fadeUp 1s 0.3s ease both;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeUp 1s 0.45s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---- BUTTONS ---- */
+        .btn-gold {
+            background: var(--clr-gold);
+            color: #0e0b08;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 32px;
+            border: 2px solid var(--clr-gold);
+            border-radius: var(--radius);
+            transition: background var(--transition), color var(--transition), transform 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--clr-gold);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            color: var(--clr-cream);
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 32px;
+            border: 2px solid rgba(245, 239, 230, 0.35);
+            border-radius: var(--radius);
+            transition: border-color var(--transition), color var(--transition), transform 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-outline-gold:hover {
+            border-color: var(--clr-gold);
+            color: var(--clr-gold);
+            transform: translateY(-2px);
+        }
+
+        /* ---- FEATURES STRIP ---- */
+        .features-strip {
+            background: var(--clr-surface);
+            border-top: 1px solid rgba(201, 168, 76, 0.15);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+            padding: 2.5rem 0;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--clr-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--clr-gold);
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        .feature-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--clr-cream);
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-text {
+            font-size: 0.82rem;
+            color: var(--clr-muted);
+        }
+
+        /* ---- ABOUT SECTION ---- */
+        .about-section {
+            padding: 6rem 0;
+        }
+
+        .about-img-wrap {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            display: block;
+        }
+
+        .about-img-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--clr-gold);
+            color: #0e0b08;
+            padding: 18px 22px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .about-img-badge strong {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            display: block;
+            line-height: 1;
+        }
+
+        .about-img-badge span {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .about-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: rgba(245, 239, 230, 0.85);
+        }
+
+        .about-list li::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--clr-gold);
+            border-radius: 50%;
+            margin-top: 9px;
+            flex-shrink: 0;
+        }
+
+        /* ---- HOME CAROUSEL ---- */
+        .home-carousel-section {
+            padding: 5rem 0;
+            background: var(--clr-surface);
+        }
+
+        .carousel-inner img {
+            height: 480px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            filter: brightness(0.88);
+        }
+
+        .carousel-caption {
+            background: linear-gradient(to top, rgba(14, 11, 8, 0.85), transparent);
+            border-radius: 0 0 var(--radius) var(--radius);
+            padding: 2rem;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            text-align: left;
+        }
+
+        .carousel-caption h5 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--clr-cream);
+        }
+
+        .carousel-caption p {
+            color: rgba(245, 239, 230, 0.75);
+            font-size: 0.9rem;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(201, 168, 76, 0.35);
+            border-radius: 50%;
+            padding: 18px;
+            background-size: 55%;
+        }
+
+        /* ---- TESTIMONIALS ---- */
+        .testimonials {
+            padding: 5.5rem 0;
+        }
+
+        .testimonial-card {
+            background: var(--clr-card);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: var(--radius);
+            padding: 2rem;
+            height: 100%;
+            transition: border-color var(--transition), transform var(--transition);
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--clr-gold);
+            transform: translateY(-4px);
+        }
+
+        .stars {
+            color: var(--clr-gold);
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: rgba(245, 239, 230, 0.8);
+            font-family: var(--font-display);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .testimonial-author {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--clr-gold);
+            text-transform: uppercase;
+        }
+
+        /* ===========================
+       MENU PAGE
+    =========================== */
+        .menu-page {
+            padding: 5rem 0;
+            min-height: 80vh;
+        }
+
+        .menu-card {
+            background: var(--clr-card);
+            border: 1px solid rgba(201, 168, 76, 0.12);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+            height: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border-color: rgba(201, 168, 76, 0.4);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .menu-card-body {
+            padding: 1.4rem;
+        }
+
+        .menu-card-body h5 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--clr-cream);
+            margin-bottom: 0.4rem;
+        }
+
+        .menu-card-body p {
+            font-size: 0.85rem;
+            color: var(--clr-muted);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.4rem;
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .price-tag {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--clr-gold);
+            font-weight: 700;
+        }
+
+        .btn-sm-gold {
+            background: transparent;
+            border: 1px solid var(--clr-gold);
+            color: var(--clr-gold);
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        .btn-sm-gold:hover {
+            background: var(--clr-gold);
+            color: #0e0b08;
+        }
+
+        /* ---- PRICE TABLE ---- */
+        .price-table-section {
+            padding: 4rem 0 5rem;
+            background: var(--clr-surface);
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            color: var(--clr-cream);
+        }
+
+        .custom-table thead {
+            background: var(--clr-gold);
+            color: #0e0b08;
+        }
+
+        .custom-table thead th {
+            padding: 1rem 1.2rem;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .custom-table thead th:first-child {
+            border-radius: 6px 0 0 0;
+        }
+
+        .custom-table thead th:last-child {
+            border-radius: 0 6px 0 0;
+        }
+
+        .custom-table tbody tr {
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            transition: background var(--transition);
+        }
+
+        .custom-table tbody tr:hover {
+            background: rgba(201, 168, 76, 0.06);
+        }
+
+        .custom-table tbody td {
+            padding: 0.9rem 1.2rem;
+            font-size: 0.92rem;
+            vertical-align: middle;
+        }
+
+        .custom-table tbody td:last-child {
+            color: var(--clr-gold);
+            font-weight: 700;
+            font-family: var(--font-display);
+        }
+
+        .badge-category {
+            display: inline-block;
+            background: rgba(201, 168, 76, 0.12);
+            border: 1px solid rgba(201, 168, 76, 0.25);
+            color: var(--clr-gold);
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+
+        .table-wrapper {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        /* ===========================
+       CONTACT PAGE
+    =========================== */
+        .contact-page {
+            padding: 5rem 0;
+            min-height: 80vh;
+        }
+
+        .contact-form-wrap {
+            background: var(--clr-card);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: var(--radius);
+            padding: 3rem;
+        }
+
+        .form-label {
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--clr-muted);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            color: var(--clr-cream);
+            border-radius: 6px;
+            padding: 0.8rem 1rem;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: border-color var(--transition), background var(--transition);
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--clr-gold);
+            color: var(--clr-cream);
+            box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: rgba(160, 144, 128, 0.55);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* ---- CONTACT INFO CARDS ---- */
+        .contact-info-card {
+            background: var(--clr-card);
+            border: 1px solid rgba(201, 168, 76, 0.12);
+            border-radius: var(--radius);
+            padding: 1.6rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: border-color var(--transition);
+        }
+
+        .contact-info-card:hover {
+            border-color: rgba(201, 168, 76, 0.4);
+        }
+
+        .contact-info-icon {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--clr-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-info-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--clr-gold);
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        .contact-info-title {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--clr-gold);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-info-val {
+            font-size: 0.9rem;
+            color: rgba(245, 239, 230, 0.85);
+        }
+
+        /* ---- OPENING HOURS LIST ---- */
+        .hours-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-list li span:first-child {
+            color: var(--clr-muted);
+        }
+
+        .hours-list li span:last-child {
+            color: var(--clr-cream);
+            font-weight: 700;
+        }
+
+        /* ===========================
+       FOOTER
+    =========================== */
+        footer {
+            background: #080604;
+            border-top: 1px solid rgba(201, 168, 76, 0.2);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--clr-gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-tagline {
+            color: var(--clr-muted);
+            font-size: 0.88rem;
+            font-style: italic;
+            font-family: var(--font-display);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-heading {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--clr-gold);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links li a,
+        .footer-links li span {
+            color: var(--clr-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color var(--transition);
+            cursor: pointer;
+        }
+
+        .footer-links li a:hover,
+        .footer-links li span:hover {
+            color: var(--clr-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(201, 168, 76, 0.12);
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            text-align: center;
+            color: var(--clr-muted);
+            font-size: 0.8rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color var(--transition), background var(--transition);
+            cursor: pointer;
+        }
+
+        .social-link:hover {
+            border-color: var(--clr-gold);
+            background: rgba(201, 168, 76, 0.1);
+        }
+
+        .social-link svg {
+            width: 15px;
+            height: 15px;
+            stroke: var(--clr-muted);
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        .social-link:hover svg {
+            stroke: var(--clr-gold);
+        }
+
+        /* ---- FORM SUCCESS MESSAGE ---- */
+        .form-success {
+            display: none;
+            background: rgba(139, 32, 32, 0.15);
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            text-align: center;
+            color: var(--clr-gold);
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        /* ---- PAGE HERO BANNER ---- */
+        .page-hero {
+            background:
+                linear-gradient(to bottom, rgba(14, 11, 8, 0.85), rgba(14, 11, 8, 0.6)),
+                url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400&q=80') center/cover no-repeat;
+            padding: 5rem 0 3.5rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--clr-cream);
+        }
+
+        .page-hero p {
+            color: var(--clr-muted);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 0.4rem;
+        }
+
+        /* ---- RESPONSIVE FIXES ---- */
+        @media (max-width: 768px) {
+            .about-img-badge {
+                right: 10px;
+                bottom: 10px;
+            }
+
+            .contact-form-wrap {
+                padding: 1.8rem;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .about-img-main {
+                height: 280px;
+            }
+
+            .carousel-inner img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" onclick="showPage('home')" style="cursor:pointer;">
+                SA<span>VOR</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item">
+                        <button class="nav-link active-link" id="nav-home" onclick="showPage('home')">Home</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" id="nav-menu" onclick="showPage('menu')">Menu</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" id="nav-contact" onclick="showPage('contact')">Contact</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div id="page-home" class="page active">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="container hero-content">
+                <div class="row justify-content-start">
+                    <div class="col-lg-7 col-xl-6">
+                        <span class="hero-tag">Est. 2009 -- Fine Dining</span>
+                        <h1 class="hero-title">Where Every<br>Bite Tells a<br><span>Story.</span></h1>
+                        <p class="hero-desc">
+                            Experience the art of refined cuisine crafted with seasonal ingredients,
+                            bold flavors, and heartfelt passion -- all in an atmosphere designed to make
+                            every visit unforgettable.
+                        </p>
+                        <div class="hero-btns">
+                            <button class="btn-gold" onclick="showPage('menu')">View Our Menu</button>
+                            <button class="btn-outline-gold" onclick="showPage('contact')">Reserve a Table</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES STRIP -->
+        <section class="features-strip">
+            <div class="container">
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
+                                </svg>
+                            </div>
+                            <div class="feature-title">Expert Chefs</div>
+                            <div class="feature-text">Michelin-trained culinary team</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z" />
+                                </svg>
+                            </div>
+                            <div class="feature-title">Farm Fresh</div>
+                            <div class="feature-text">Locally sourced ingredients daily</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
+                                </svg>
+                            </div>
+                            <div class="feature-title">Reservations</div>
+                            <div class="feature-text">Book your table in advance</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z" />
+                                </svg>
+                            </div>
+                            <div class="feature-title">Award Winning</div>
+                            <div class="feature-text">Best restaurant 2023 & 2024</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT / STORY SECTION -->
+        <section class="about-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-5">
+                        <div class="about-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=800&q=80"
+                                alt="Our Chef" class="about-img-main" />
+                            <div class="about-img-badge">
+                                <strong>15+</strong>
+                                <span>Years of Excellence</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7" style="padding-left: clamp(1rem, 4vw, 3rem);">
+                        <span class="section-label">Our Story</span>
+                        <h2 class="section-title">A Passion for<br><em>Extraordinary</em> Dining</h2>
+                        <div class="gold-divider" style="justify-content: flex-start;">
+                            <div class="gold-diamond"></div>
+                        </div>
+                        <p style="color: rgba(245,239,230,0.7); font-size: 0.95rem; margin-bottom: 1.2rem;">
+                            Founded in 2009 by Chef Marco Laurent, Savor was born from a simple dream:
+                            to create a place where fine cuisine meets genuine warmth. Every dish on our menu
+                            is crafted with intention, seasonal produce, and years of culinary mastery.
+                        </p>
+                        <p style="color: rgba(245,239,230,0.7); font-size: 0.95rem; margin-bottom: 1.5rem;">
+                            We believe that great food is more than sustenance -- it is memory, connection,
+                            and celebration.
+                        </p>
+                        <ul class="about-list">
+                            <li>Seasonal menus changed quarterly to ensure peak freshness</li>
+                            <li>All meats and vegetables sourced within a 50-mile radius</li>
+                            <li>Dedicated sommelier with a curated selection of over 200 wines</li>
+                            <li>Private dining room available for events and celebrations</li>
+                            <li>Vegetarian, vegan, and gluten-free options always available</li>
+                        </ul>
+                        <button class="btn-gold" onclick="showPage('menu')" style="margin-top: 0.5rem;">
+                            Explore the Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAROUSEL SECTION -->
+        <section class="home-carousel-section">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <span class="section-label">Gallery</span>
+                    <h2 class="section-title">A Feast for the <em>Eyes</em></h2>
+                    <div class="gold-divider">
+                        <div class="gold-diamond"></div>
+                    </div>
+                </div>
+                <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="0"
+                            class="active"></button>
+                        <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="2"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80"
+                                alt="Interior" class="d-block w-100" />
+                            <div class="carousel-caption">
+                                <h5>The Dining Room</h5>
+                                <p>Intimate ambiance designed for unforgettable evenings</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=80"
+                                alt="Food" class="d-block w-100" />
+                            <div class="carousel-caption">
+                                <h5>Signature Dishes</h5>
+                                <p>Plated with precision and served with pride</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&q=80"
+                                alt="Wine" class="d-block w-100" />
+                            <div class="carousel-caption">
+                                <h5>Wine Cellar</h5>
+                                <p>Over 200 selections curated by our master sommelier</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="section-label">Guest Reviews</span>
+                    <h2 class="section-title">What Our Guests <em>Say</em></h2>
+                    <div class="gold-divider">
+                        <div class="gold-diamond"></div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <div class="stars">* * * * *</div>
+                            <p class="testimonial-text">"The truffle risotto was the finest dish I have tasted in a
+                                decade. The service was impeccable and the atmosphere made the evening truly magical."
+                            </p>
+                            <div class="testimonial-author">Amelia Thornton</div>
+                            <div style="font-size:0.78rem;color:var(--clr-muted);margin-top:2px;">Food Critic, The Daily
+                                Palate</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <div class="stars">* * * * *</div>
+                            <p class="testimonial-text">"We celebrated our anniversary here and every detail was
+                                perfect. The staff anticipated our every need. We will absolutely be returning."</p>
+                            <div class="testimonial-author">James and Sarah Okonkwo</div>
+                            <div style="font-size:0.78rem;color:var(--clr-muted);margin-top:2px;">Regular Guests</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <div class="stars">* * * * *</div>
+                            <p class="testimonial-text">"Chef Marco's tasting menu is a genuine work of art. Each course
+                                told a story. This is not just a meal -- it is an experience I will never forget."</p>
+                            <div class="testimonial-author">Dr. Priya Nair</div>
+                            <div style="font-size:0.78rem;color:var(--clr-muted);margin-top:2px;">Culinary Travel
+                                Blogger</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- /page-home -->
+
+
+    <!-- ==================== MENU PAGE ==================== -->
+    <div id="page-menu" class="page">
+
+        <!-- PAGE HERO -->
+        <div class="page-hero">
+            <h1>Our <em style="color:var(--clr-gold);font-style:italic;">Menu</em></h1>
+            <p>Seasonal Selections -- Crafted with Passion</p>
+        </div>
+
+        <!-- MENU CARDS SECTION -->
+        <section class="menu-page">
+            <div class="container">
+
+                <!-- STARTERS -->
+                <div class="mb-5">
+                    <span class="section-label">To Begin</span>
+                    <h2 class="section-title mb-1">Starters &amp; <em>Appetizers</em></h2>
+                    <div class="gold-divider" style="justify-content:flex-start;">
+                        <div class="gold-diamond"></div>
+                    </div>
+                    <div class="row g-4 mt-1">
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="menu-card">
+                                <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=600&q=80"
+                                    alt="Burrata" />
+                                <div class="menu-card-body">
+                                    <h5>Burrata Salad</h5>
+                                    <p>Creamy burrata with heirloom tomatoes, fresh basil, and aged balsamic reduction.
+                                    </p>
+                                </div>
+                                <div class="menu-card-footer">
+                                    <span class="price-tag">$14</span>
+                                    <button class="btn-sm-gold" onclick="showPage('contact')">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="menu-card">
+                                <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=600&q=80"
+                                    alt="Soup" />
+                                <div class="menu-card-body">
+                                    <h5>Lobster Bisque</h5>
+                                    <p>Velvety bisque made with whole Maine lobster, cognac, and fresh cream.</p>
+                                </div>
+                                <div class="menu-card-footer">
+                                    <span class="price-tag">$18</span>
+                                    <button class="btn-sm-gold" onclick="showPage('contact')">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="menu-card">
+                                <img src="https://images.unsplash.com/photo-1551248429-40975aa4de74?w=600&q=80"
+                                    alt="Bruschetta" />
+                                <div class="menu-card-body">
+                                    <h5>Truffle Bruschetta</h5>
+                                    <p>Grilled sourdough topped with black truffle, ricotta, and microgreens.</p>
+                                </div>
+                                <div class="menu-card-footer">
+                                    <span class="price-tag">$16</span>
+                                    <button class="btn-sm-gold" onclick="showPage('contact')">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-3">
+                            <div class="menu-card">
+                                <img src="https://images.unsplash.com/photo-1626200924506-5ee3219e9f8e?w=600&q=80"
+                                    alt="Scallops" />
+                                <div class="menu-card-body">
+                                    <h5>Seared Scallops</h5>
+                                    <p>Pan-seared sea scallops with cauliflower puree and caviar butter.</p>
+                                </div>
+                                <div class="menu-card-footer">
+                                    <span class="price-tag">$22</span>
+                                    <button class="btn-sm-gold" onclick="showPage('contact')">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAINS -->
+                <div class="mb-5">
+                    <span class="section-label">The Heart of the Menu</span>
+                    <h2 class="section-title mb-1">Main <em>Courses</em></h2>
+                    <div class="gold-divider" style="justify-content:flex-start;">
+                        <div class="gold-diamond"></div>
+                    </div>
+                    <div class="row g-4 mt-1">
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="menu-card">
+                                <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=80"
+                                    alt="Steak" />
+                                <div class="menu-card-body">
+                                    <h5>Wagyu Tenderloin</h5>
+                                    <p>A5 Wagyu beef with roasted bone marrow, seasonal vegetables, and red wine jus.
+                                    </p>
+                                </div>
+                                <div class="menu-card-footer">
+                                    <span class="price-tag">$68</span>
+                                    <button class="btn-sm-gold" onclick="showPage('contact')">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="menu-card">
+                                <img src="https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=600&q=80"
+                                    alt="Salmon" />
+                                <div class="menu-card-body">
+                                    <h5>Atlantic Salmon</h5>
+                                    <p>Pan-roasted salmon fillet with lemon beurre blanc, asparagus, and dill oil.</p>
+                                </div>
+                                <div class="menu-card-footer">
+                                    <span class="price-tag">$42</span>
+                                    <button class="btn-sm-gold" onclick="showPage('contact')">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="menu-card">
+                                <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600&q=80"
+                                    alt="Risotto" />
+                                <div class="menu-card-body">
+                                    <h5>Black Truffle Risotto</h5>
+                                    <p>Creamy Arborio risotto with shaved black truffle, aged Parmesan, and chive oil.
+                                    </p>
+                                </div>
+                                <div class="menu-card-footer">
+                                    <span class="price-tag">$36</span>
+                                    <button class="btn-sm-gold" onclick="showPage('contact')">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DESSERTS -->
+                <div>
+                    <span class="section-label">Sweet Endings</span>
+                    <h2 class="section-title mb-1"><em>Desserts</em></h2>
+                    <div class="gold-divider" style="justify-content:flex-start;">
+                        <div class="gold-diamond"></div>
+                    </div>
+                    <div class="row g-4 mt-1">
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="menu-card">
+                                <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=600&q=80"
+                                    alt="Chocolate" />
+                                <div class="menu-card-body">
+                                    <h5>Valrhona Fondant</h5>
+                                    <p>Warm dark chocolate fondant with Madagascan vanilla bean ice cream.</p>
+                                </div>
+                                <div class="menu-card-footer">
+                                    <span class="price-tag">$16</span>
+                                    <button class="btn-sm-gold" onclick="showPage('contact')">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="menu-card">
+                                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80"
+                                    alt="Cheesecake" />
+                                <div class="menu-card-body">
+                                    <h5>Lemon Tart</h5>
+                                    <p>Classic French tarte au citron with candied zest and Italian meringue.</p>
+                                </div>
+                                <div class="menu-card-footer">
+                                    <span class="price-tag">$14</span>
+                                    <button class="btn-sm-gold" onclick="showPage('contact')">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="menu-card">
+                                <img src="https://images.unsplash.com/photo-1546039907-7fa05f864c02?w=600&q=80"
+                                    alt="Panna Cotta" />
+                                <div class="menu-card-body">
+                                    <h5>Panna Cotta</h5>
+                                    <p>Silky vanilla panna cotta with seasonal berry coulis and edible flowers.</p>
+                                </div>
+                                <div class="menu-card-footer">
+                                    <span class="price-tag">$13</span>
+                                    <button class="btn-sm-gold" onclick="showPage('contact')">Order Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICE TABLE SECTION -->
+        <section class="price-table-section">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="section-label">Pricing Overview</span>
+                    <h2 class="section-title">Full Menu &amp; <em>Prices</em></h2>
+                    <div class="gold-divider">
+                        <div class="gold-diamond"></div>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="table-wrapper">
+                            <div class="table-responsive">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Dish / Item</th>
+                                            <th>Category</th>
+                                            <th>Description</th>
+                                            <th>Price (USD)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Burrata Salad</td>
+                                            <td><span class="badge-category">Starter</span></td>
+                                            <td>Heirloom tomatoes, fresh basil, balsamic</td>
+                                            <td>$14</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Lobster Bisque</td>
+                                            <td><span class="badge-category">Starter</span></td>
+                                            <td>Maine lobster, cognac, fresh cream</td>
+                                            <td>$18</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Truffle Bruschetta</td>
+                                            <td><span class="badge-category">Starter</span></td>
+                                            <td>Sourdough, black truffle, ricotta</td>
+                                            <td>$16</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Seared Scallops</td>
+                                            <td><span class="badge-category">Starter</span></td>
+                                            <td>Sea scallops, cauliflower puree, caviar butter</td>
+                                            <td>$22</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Wagyu Tenderloin</td>
+                                            <td><span class="badge-category">Main</span></td>
+                                            <td>A5 Wagyu, bone marrow, red wine jus</td>
+                                            <td>$68</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Atlantic Salmon</td>
+                                            <td><span class="badge-category">Main</span></td>
+                                            <td>Lemon beurre blanc, asparagus, dill oil</td>
+                                            <td>$42</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Black Truffle Risotto</td>
+                                            <td><span class="badge-category">Main</span></td>
+                                            <td>Arborio, shaved truffle, aged Parmesan</td>
+                                            <td>$36</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Valrhona Fondant</td>
+                                            <td><span class="badge-category">Dessert</span></td>
+                                            <td>Warm chocolate, vanilla ice cream</td>
+                                            <td>$16</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Lemon Tart</td>
+                                            <td><span class="badge-category">Dessert</span></td>
+                                            <td>Classic tarte au citron, Italian meringue</td>
+                                            <td>$14</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Panna Cotta</td>
+                                            <td><span class="badge-category">Dessert</span></td>
+                                            <td>Vanilla, seasonal berry coulis</td>
+                                            <td>$13</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tasting Menu (7 Courses)</td>
+                                            <td><span class="badge-category">Special</span></td>
+                                            <td>Chef's selection, paired wines optional</td>
+                                            <td>$120</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Wine Pairing (per person)</td>
+                                            <td><span class="badge-category">Beverage</span></td>
+                                            <td>Sommelier-selected, 5 glasses</td>
+                                            <td>$65</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <p style="text-align:center;color:var(--clr-muted);font-size:0.8rem;margin-top:1rem;">
+                            All prices are in USD and exclusive of 18% gratuity. Menu items subject to availability.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- /page-menu -->
+
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <div id="page-contact" class="page">
+
+        <!-- PAGE HERO -->
+        <div class="page-hero">
+            <h1><em style="color:var(--clr-gold);font-style:italic;">Contact</em> Us</h1>
+            <p>Reservations, Events &amp; Enquiries</p>
+        </div>
+
+        <section class="contact-page">
+            <div class="container">
+                <div class="row g-5">
+
+                    <!-- CONTACT FORM -->
+                    <div class="col-lg-7">
+                        <span class="section-label">Send a Message</span>
+                        <h2 class="section-title mb-1">We'd Love to <em>Hear from You</em></h2>
+                        <div class="gold-divider" style="justify-content:flex-start;">
+                            <div class="gold-diamond"></div>
+                        </div>
+                        <div class="contact-form-wrap mt-3">
+                            <form id="contactForm" onsubmit="handleSubmit(event)">
+                                <div class="row g-3">
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" placeholder="Your full name" required />
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" placeholder="your@email.com"
+                                            required />
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Phone (Optional)</label>
+                                        <input type="tel" class="form-control" placeholder="+1 (555) 000-0000" />
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Date of Visit</label>
+                                        <input type="date" class="form-control" />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Subject</label>
+                                        <select class="form-control">
+                                            <option value="" disabled selected>Select a subject</option>
+                                            <option>Table Reservation</option>
+                                            <option>Private Event Enquiry</option>
+                                            <option>Menu Questions</option>
+                                            <option>Feedback</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Message</label>
+                                        <textarea class="form-control"
+                                            placeholder="Tell us about your request, party size, dietary requirements..."></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn-gold"
+                                            style="width:100%;justify-content:center;">
+                                            Send Message
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="form-success" id="formSuccess">
+                                Your message has been sent! We will be in touch within 24 hours.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CONTACT INFO + HOURS -->
+                    <div class="col-lg-5">
+                        <span class="section-label">Find Us</span>
+                        <h2 class="section-title mb-1">Visit <em>Savor</em></h2>
+                        <div class="gold-divider" style="justify-content:flex-start;">
+                            <div class="gold-diamond"></div>
+                        </div>
+
+                        <!-- Info Cards -->
+                        <div class="d-flex flex-column gap-3 mt-3 mb-4">
+                            <div class="contact-info-card">
+                                <div class="contact-info-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="contact-info-title">Address</div>
+                                    <div class="contact-info-val">42 Rue du Palais, Downtown District<br>New York, NY
+                                        10001</div>
+                                </div>
+                            </div>
+                            <div class="contact-info-card">
+                                <div class="contact-info-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="contact-info-title">Telephone</div>
+                                    <div class="contact-info-val">+1 (212) 555-0182<br>+1 (212) 555-0183 (Events)</div>
+                                </div>
+                            </div>
+                            <div class="contact-info-card">
+                                <div class="contact-info-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="contact-info-title">Email</div>
+                                    <div class="contact-info-val">
+                                        hello@savorrestaurant.com<br>events@savorrestaurant.com</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Opening Hours -->
+                        <div
+                            style="background:var(--clr-card);border:1px solid rgba(201,168,76,0.15);border-radius:var(--radius);padding:1.6rem;">
+                            <div
+                                style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--clr-gold);font-weight:700;margin-bottom:1rem;">
+                                Opening Hours
+                            </div>
+                            <ul class="hours-list">
+                                <li><span>Monday</span><span>Closed</span></li>
+                                <li><span>Tuesday - Thursday</span><span>12pm - 10pm</span></li>
+                                <li><span>Friday</span><span>12pm - 11pm</span></li>
+                                <li><span>Saturday</span><span>11am - 11pm</span></li>
+                                <li><span>Sunday</span><span>11am - 9pm</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Benefits List -->
+                        <div style="margin-top:1.5rem;">
+                            <div
+                                style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--clr-gold);font-weight:700;margin-bottom:0.8rem;">
+                                Why Reserve with Us
+                            </div>
+                            <ul style="list-style:none;padding:0;margin:0;">
+                                <li
+                                    style="display:flex;align-items:center;gap:10px;margin-bottom:0.6rem;font-size:0.88rem;color:rgba(245,239,230,0.8);">
+                                    <span style="color:var(--clr-gold);font-size:1rem;">+</span> Guaranteed seating at
+                                    your preferred time
+                                </li>
+                                <li
+                                    style="display:flex;align-items:center;gap:10px;margin-bottom:0.6rem;font-size:0.88rem;color:rgba(245,239,230,0.8);">
+                                    <span style="color:var(--clr-gold);font-size:1rem;">+</span> Special occasions
+                                    acknowledged by our team
+                                </li>
+                                <li
+                                    style="display:flex;align-items:center;gap:10px;margin-bottom:0.6rem;font-size:0.88rem;color:rgba(245,239,230,0.8);">
+                                    <span style="color:var(--clr-gold);font-size:1rem;">+</span> Dietary requirements
+                                    noted in advance
+                                </li>
+                                <li
+                                    style="display:flex;align-items:center;gap:10px;margin-bottom:0.6rem;font-size:0.88rem;color:rgba(245,239,230,0.8);">
+                                    <span style="color:var(--clr-gold);font-size:1rem;">+</span> Priority access to
+                                    tasting menu evenings
+                                </li>
+                                <li
+                                    style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:rgba(245,239,230,0.8);">
+                                    <span style="color:var(--clr-gold);font-size:1rem;">+</span> Private dining room
+                                    available for groups of 10+
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </div><!-- /page-contact -->
+
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <!-- Brand -->
+                <div class="col-lg-4">
+                    <div class="footer-brand">SAVOR</div>
+                    <div class="footer-tagline">"Where every bite tells a story."</div>
+                    <p style="color:var(--clr-muted);font-size:0.85rem;line-height:1.7;">
+                        Fine dining restaurant located in the heart of New York City.
+                        Open since 2009, we are committed to exceptional cuisine
+                        and warm hospitality.
+                    </p>
+                    <div class="social-links">
+                        <div class="social-link" title="Instagram">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </div>
+                        <div class="social-link" title="Facebook">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </div>
+                        <div class="social-link" title="Twitter/X">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-6 col-lg-2">
+                    <div class="footer-heading">Navigation</div>
+                    <ul class="footer-links">
+                        <li><span onclick="showPage('home')">Home</span></li>
+                        <li><span onclick="showPage('menu')">Menu</span></li>
+                        <li><span onclick="showPage('contact')">Reservations</span></li>
+                        <li><span onclick="showPage('contact')">Contact</span></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-6 col-lg-3">
+                    <div class="footer-heading">Services</div>
+                    <ul class="footer-links">
+                        <li><span>Fine Dining</span></li>
+                        <li><span>Private Events</span></li>
+                        <li><span>Corporate Lunches</span></li>
+                        <li><span>Tasting Menus</span></li>
+                        <li><span>Wine Pairing</span></li>
+                        <li><span>Catering Services</span></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3">
+                    <div class="footer-heading">Contact Info</div>
+                    <ul class="footer-links">
+                        <li><span>42 Rue du Palais, New York, NY 10001</span></li>
+                        <li><span>+1 (212) 555-0182</span></li>
+                        <li><span>hello@savorrestaurant.com</span></li>
+                        <li style="margin-top:0.5rem;"><span>Tue-Thu: 12pm - 10pm</span></li>
+                        <li><span>Fri-Sat: 12pm - 11pm</span></li>
+                        <li><span>Sunday: 11am - 9pm</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright 2025 Savor Fine Dining Restaurant. All rights reserved.</p>
+                <p style="margin-top:4px;">Designed with passion in New York City.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ---- PAGE SWITCHING ----
+        function showPage(page) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Remove active from all nav links
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active-link'));
+
+            // Show selected
+            document.getElementById('page-' + page).classList.add('active');
+            document.getElementById('nav-' + page).classList.add('active-link');
+
+            // Collapse mobile nav if open
+            const navCollapse = document.getElementById('navMenu');
+            const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+            if (bsCollapse) bsCollapse.hide();
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---- FORM SUBMIT ----
+        function handleSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('contactForm');
+            const success = document.getElementById('formSuccess');
+            form.style.display = 'none';
+            success.style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>
